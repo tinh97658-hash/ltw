@@ -1,0 +1,61 @@
+-- Tạo CSDL quản lý khách sạn
+CREATE DATABASE IF NOT EXISTS quanlykhachsan CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+USE quanlykhachsan;
+
+-- Bảng khách hàng
+CREATE TABLE IF NOT EXISTS KHACHHANG (
+    MAKH VARCHAR(50) PRIMARY KEY,
+    TENKH VARCHAR(255) NOT NULL,
+    SDT VARCHAR(20),
+    CCCN VARCHAR(20)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- Bảng phòng
+CREATE TABLE IF NOT EXISTS PHONG (
+    MAPHONG VARCHAR(50) PRIMARY KEY,
+    TENPHONG VARCHAR(255) NOT NULL,
+    TINHTRANG VARCHAR(50) DEFAULT 'Trống',
+    LOAIPHONG VARCHAR(50)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- Bảng hóa đơn
+CREATE TABLE IF NOT EXISTS HOADON (
+    MAHD VARCHAR(50) PRIMARY KEY,
+    TENHD VARCHAR(255) NOT NULL,
+    MAKH VARCHAR(50),
+    TONGTIEN DECIMAL(15,2) DEFAULT 0,
+    FOREIGN KEY (MAKH) REFERENCES KHACHHANG(MAKH)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- Bảng thuê
+CREATE TABLE IF NOT EXISTS THUE (
+    MAHD VARCHAR(50),
+    MAPHONG VARCHAR(50),
+    NGAYTHUE DATE,
+    NGAYTRA DATE,
+    GIATHUE DECIMAL(15,2),
+    PRIMARY KEY (MAHD, MAPHONG),
+    FOREIGN KEY (MAHD) REFERENCES HOADON(MAHD),
+    FOREIGN KEY (MAPHONG) REFERENCES PHONG(MAPHONG)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- Dữ liệu mẫu khách hàng
+INSERT INTO KHACHHANG (MAKH, TENKH, SDT, CCCN) VALUES
+('KH01', 'Nguyễn Văn Tùng', '0901234567', '123456789'),
+('KH02', 'Trần Thị Lan', '0912345678', '987654321'),
+('KH03', 'Lê Văn Nam', '0923456789', '456789123');
+
+-- Dữ liệu mẫu phòng
+INSERT INTO PHONG (MAPHONG, TENPHONG, TINHTRANG, LOAIPHONG) VALUES
+('P1_01', 'Phòng đơn 101', 'Trống', 'Phòng đơn'),
+('P1_02', 'Phòng đơn 102', 'Trống', 'Phòng đơn'),
+('P1_03', 'Phòng đơn 103', 'Trống', 'Phòng đơn'),
+('P2_01', 'Phòng đôi 201', 'Trống', 'Phòng đôi'),
+('P2_02', 'Phòng đôi 202', 'Trống', 'Phòng đôi'),
+('P2_03', 'Phòng đôi 203', 'Trống', 'Phòng đôi');
+
+-- Dữ liệu mẫu hóa đơn
+INSERT INTO HOADON (MAHD, TENHD, MAKH, TONGTIEN) VALUES
+('HD01', 'Hóa đơn 1', 'KH01', 10000000),
+('HD02', 'Hóa đơn 2', 'KH02', 9000000),
+('HD03', 'Hóa đơn 3', 'KH03', 8000000);
